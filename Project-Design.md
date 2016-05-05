@@ -1,5 +1,11 @@
-The goal of this project is to produce a tool chain that can produce Simcity 4 custom content from source artifacts in a repeatable format.  Artifacts should be built by using data contained in source files instead of relying heavily on human interactions with a tool.
+The goal of this project is to produce a tool chain that can produce sets of Simcity 4 modular lots from source files in a repeatable format.  Artifacts should be built by using data contained in source files instead of relying heavily on human interactions with a tool.  In order to produce seamless modular lots, it is best to draw the base texture across the lot boundaries, and then crop the image for the specific lot.  This method yields pixel perfect alignment of details in the texture image.
 
 ![](https://github.com/marcboudreau/ilo/blob/master/docs/highlevel.png)
 
-The above diagram shows the inputs and outputs of the system.  The inputs consist of a PNG encoded image.
+The above diagram shows the inputs and outputs of the system.  The inputs consist of a PNG encoded image, and a JSON encoded specification.  The input image consists of the base texture for the arrangement of lots.  The specification file describes the geometry and position of the lots to carve out from that large image.
+
+The short term goal of the project is to be able to use those two input files to produce a .DAT file, which is a file containing the texture data using the [DBPF format](http://www.wiki.sc4devotion.com/index.php?title=DBPF), along with an output report indicating which Texture Instance ID value was assigned for each unique texture 128x128 pixel tile.  It will then be up to the designer to use the interactive Lot Editor tool along with the report to manually create each of the desired .SC4LOT files.
+
+In the longer term, **ilo** should be able to accomplish this second phase automatically, by consuming the output report from the first phase, and data from an augmented input specification file, to produce basic .SC4LOT file that define each lot.  These lots would not have any props placed on them, again this would be accomplished manually by the designer using the Lot Editor tool.
+
+The last output artifact is a collection of HTML and PNG files.  These would contain documentation about the produced lots.  The information would be gathered from descriptions set in the input specification, a sample image of the lot, and some details about the produced artifacts (such as build version and date, file sizes). 
